@@ -94,69 +94,66 @@
 
 Confirm swap increase with : `swapon -s` or `free -m`  
 
-# Install the "X Window System" package group
-  `yum groupinstall -y "X Window System"
+# Install the "X Window System" package group  
+  `yum groupinstall -y "X Window System"`
 
 # Oracle Installer requires a GUI which can be achieved by two methods (I used
-method 2):
-  1) Login from a Linux machine with a GUI:
-      `ssh -X oracle@centos7.example.com`
-  2) Use a Microsoft Windows desktop with an SSH Client (PuTTY) and an X-Windows
-    terminal emulator (Xming).Follow the instructions at Resource 2 to install
-    Xming on Windows. Be sure to "Enable X11 forwarding" for the PuTTY session.
+method 2):  
+  1) Login from a Linux machine with a GUI:  
+      `ssh -X oracle@centos7.example.com`  
+  2) Use a Microsoft Windows desktop with an SSH Client (PuTTY) and an X-Windows terminal emulator (Xming).Follow the instructions at Resource 2 to install Xming on Windows. Be sure to "Enable X11 forwarding" for the PuTTY session.  
 
-# Starting the installation
-  Login in to machine as "oracle" user using PuTTY with X11 forwarding enabled
+# Starting the installation  
+  Login in to machine as "oracle" user using PuTTY with X11 forwarding enabled and run:
   `/stage/database/runInstaller`
 
   If X-Windows is setup correctly it should open a GUI for the install
 
-  Options chosen during Oracle Installation Configuration:
-  Desktop Class
-  Oracle base: /u01/app/oracle
-  Software location: /u01/app/oracle/product/12.1.0/dbhome_1
-  Database file location: /u02/app/oracle/oradata
-  Database edition: Enterprise Edition
-  Character set: Unicode(AL32UTF8)
-  OSDBA group: dba
-  Global database name: orcl.example.com
-  Admin Password: sys
-  Confirm password: sys
-  Deselect "Create as Container database"
-  Inventory Directory: /u01/app/oraInventory
+  Options chosen during Oracle Installation Configuration:  
+  Desktop Class  
+  Oracle base: /u01/app/oracle  
+  Software location: /u01/app/oracle/product/12.1.0/dbhome_1  
+  Database file location: /u02/app/oracle/oradata  
+  Database edition: Enterprise Edition  
+  Character set: Unicode(AL32UTF8)  
+  OSDBA group: dba  
+  Global database name: orcl.example.com  
+  Admin Password: sys  
+  Confirm password: sys  
+  Deselect "Create as Container database"  
+  Inventory Directory: /u01/app/oraInventory  
 
-  A window will pop up asking for two scripts to be run as Root. Open another
-  PuTTY session as Root and run these two scripts:
-  `/u01/app/oraInventory/orainstRoot.sh`
-  `/u01/app/oracle/product/12.1.0/dbhome_1/root.sh`
+  A window will pop up asking for two scripts to be run as Root. Open another PuTTY session as Root and run these two scripts:  
+  `/u01/app/oraInventory/orainstRoot.sh`  
+  `/u01/app/oracle/product/12.1.0/dbhome_1/root.sh`  
 
-  After a few minutes the installation should complete
+  After a few minutes the installation should complete.  
 
-# Configure the Firewall
-  Login as Root and check the active zones
-    `firewall-cmd --get-active-zones`
-  Open Ports
-    `firewall-cmd --zone=public --add-port=1521/tcp --add-port=5500/tcp --add-port=5520/tcp --add-port=3938/tcp --permanent`
-  Restart firewall
-      `firewall-cmd --reload`
-  Confirm ports
-      `firewall-cmd --list-ports`
+# Configure the Firewall  
+  Login as Root and check the active zones  
+    `firewall-cmd --get-active-zones`  
+  Open Ports on the public zone   
+    `firewall-cmd --zone=public --add-port=1521/tcp --add-port=5500/tcp --add-port=5520/tcp --add-port=3938/tcp --permanent`  
+  Restart firewall  
+      `firewall-cmd --reload`  
+  Confirm ports  
+      `firewall-cmd --list-ports` 
 
-# Loggin in to SQLPlus on the system:
-  SSH into VM and run:
-    sqlplus sys@orcl as sysdba/sys
+# Loggin in to SQLPlus on the system:  
+  SSH into VM and run:  
+    `sqlplus sys@orcl as sysdba/sys`
 
-# Manage database with Oracle Enterprise Manager:
-  https://10.0.0.8:5500/em
+# Manage database with Oracle Enterprise Manager:  
+    https://10.0.0.8:5500/em  
+  ... change IP as appropriate
+# Enable the Scott/tiger database   
+  Login as sys  
+  alter user scott account unlock;  
+  conn scott/tiger  
 
-# Enable the Scott/tiger database
-  Login as sys
-  alter user scott account unlock;
-  conn scott/tiger
-
-# Connect from SQLDeveloper
-  Username: sys as sysdba
-  Password: sys
-  Hostname: 10.0.0.8 ( or whatever the machine IP is)
-  Port: 1521
-  SID: orcl
+# Connect from SQLDeveloper  
+  Username: sys as sysdba  
+  Password: sys  
+  Hostname: 10.0.0.8 ( or whatever the machine IP is)  
+  Port: 1521  
+  SID: orcl  
