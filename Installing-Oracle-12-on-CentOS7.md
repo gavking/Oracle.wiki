@@ -6,12 +6,12 @@
 3. http://www.oracle.com/technetwork/database/enterprise-edition/downloads/database12c-linux-download-2240591.html
 
 # Environment
-  Install carried out on:
-    CentOS Linux release 7.3.1611 (Core)
-    Kernel 3.10.0-514.10.2.e17.x86_64
-  ... using:
-    Oracle Database 12c Release 1 (12.1.0.2.0) for Linux x86-64
-  ... and primarly instructions from resources 1 and 2
+  Install carried out on:  
+    CentOS Linux release 7.3.1611 (Core)  
+    Kernel 3.10.0-514.10.2.e17.x86_64  
+  ... using:  
+    Oracle Database 12c Release 1 (12.1.0.2.0) for Linux x86-64  
+  ... and primarly instructions from resources 1 and 2  
 
 # Check Environment  
   `uname -r`  
