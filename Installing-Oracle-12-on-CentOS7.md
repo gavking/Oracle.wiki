@@ -1,11 +1,11 @@
-##Installing Oracle 12C on CentOS7
+## Installing Oracle 12C on CentOS7
 
-#Resources:
+# Resources:
 1. https://wiki.centos.org/HowTos/Oracle12onCentos7
 2. https://wiki.centos.org/HowTos/Xming
 3. http://www.oracle.com/technetwork/database/enterprise-edition/downloads/database12c-linux-download-2240591.html
 
-#Environment
+# Environment
   Install carried out on:
     CentOS Linux release 7.3.1611 (Core)
     Kernel 3.10.0-514.10.2.e17.x86_64
@@ -18,81 +18,80 @@
   `cat /etc/centos-release`
 
 #Download Oracle Install Files:
-  Go to Resource 3 and grab these two exact files (you will need an Oracle Account)
-    linuxamd64_12102_database_1of2.zip
-    linuxamd64_12102_database_2of2.zip
+  Go to Resource 3 and grab these two exact files (you will need an Oracle Account)  
+    linuxamd64_12102_database_1of2.zip  
+    linuxamd64_12102_database_2of2.zip  
 
-#[optional] Set hostname
+#[optional] Set hostname  
   `cat /etc/hostname`
 
-#SELinux and Firewall
-  Leave the SELinux in enforcing mode as well as the firewall enabled
+#SELinux and Firewall  
+  Leave the SELinux in enforcing mode as well as the firewall enabled  
 
-#Update CentOS
-  `yum update -y`
+#Update CentOS  
+  `yum update -y`  
 
-#Create OS users and groups for Oracle Database
-  `groupadd oinstall`
-  `groupadd dba`
-  `useradd -g oinstall -G dba oracle`
-  `passwd oracle`
+#Create OS users and groups for Oracle Database  
+  `groupadd oinstall`  
+  `groupadd dba`  
+  `useradd -g oinstall -G dba oracle`  
+  `passwd oracle`  
 
-#Add the following kernel parameters to the /etc/sysctl.conf
-  fs.aio-max-nr = 1048576
-  fs.file-max = 6815744
-  kernel.shmall = 2097152
-  kernel.shmmax = 1987162112
-  kernel.shmmni = 4096
-  kernel.sem = 250 32000 100 128
-  net.ipv4.ip_local_port_range = 9000 65500
-  net.core.rmem_default = 262144
-  net.core.rmem_max = 4194304
-  net.core.wmem_default = 262144
-  net.core.wmem_max = 1048586
+#Add the following kernel parameters to the /etc/sysctl.conf  
+  fs.aio-max-nr = 1048576  
+  fs.file-max = 6815744  
+  kernel.shmall = 2097152  
+  kernel.shmmax = 1987162112  
+  kernel.shmmni = 4096  
+  kernel.sem = 250 32000 100 128  
+  net.ipv4.ip_local_port_range = 9000 65500  
+  net.core.rmem_default = 262144  
+  net.core.rmem_max = 4194304  
+  net.core.wmem_default = 262144  
+  net.core.wmem_max = 1048586  
 
-#Check and apply the new values:
-  `sysctl -p`
-  `sysctl -A`
+#Check and apply the new values:  
+  `sysctl -p`  
+  `sysctl -A`  
 
-#Specify limits for oracle user in the /etc/security/limits.conf
-  oracle soft nproc 2047
-  oracle hard nproc 16384
-  oracle soft nofile 1024
-  oracle hard nofile 65536
+#Specify limits for oracle user in the /etc/security/limits.conf  
+  oracle soft nproc 2047  
+  oracle hard nproc 16384  
+  oracle soft nofile 1024  
+  oracle hard nofile 65536  
 
-#Install unzip and unzip the install files
-  `yum install -y zip unzip`
-  `unzip linuxamd64_12102_database_1of2.zip -d /stage/`
-  `unzip linuxamd64_12102_database_2of2.zip -d /stage/`
+#Install unzip and unzip the install files  
+  `yum install -y zip unzip`  
+  `unzip linuxamd64_12102_database_1of2.zip -d /stage/`  
+  `unzip linuxamd64_12102_database_2of2.zip -d /stage/`  
 
-#Modify permissions on /stage
-  `chown -R oracle:oinstall /stage/`
+#Modify permissions on /stage  
+  `chown -R oracle:oinstall /stage/`  
 
-#Create /u01 directory for Oracle software and /u02 for database files.
-  `mkdir /u01`
-  `mkdir /u02`
-  `chown -R oracle:oinstall /u01`
-  `chown -R oracle:oinstall /u02`
-  `chmod -R 775 /u01`
-  `chmod -R 775 /u02`
-  `chmod g+s /u01`
-  `chmod g+s /u02`
+#Create /u01 directory for Oracle software and /u02 for database files.  
+  `mkdir /u01`  
+  `mkdir /u02`  
+  `chown -R oracle:oinstall /u01`  
+  `chown -R oracle:oinstall /u02`  
+  `chmod -R 775 /u01`  
+  `chmod -R 775 /u02`  
+  `chmod g+s /u01`  
+  `chmod g+s /u02`  
 
-#Install required packages
+#Install required packages  
   `yum install -y binutils.x86_64 compat-libcap1.x86_64 gcc.x86_64 gcc-c++.x86_64 glibc.i686 glibc.x86_64 \
   glibc-devel.i686 glibc-devel.x86_64 ksh compat-libstdc++-33 libaio.i686 libaio.x86_64 libaio-devel.i686 libaio-devel.x86_64 \
   libgcc.i686 libgcc.x86_64 libstdc++.i686 libstdc++.x86_64 libstdc++-devel.i686 libstdc++-devel.x86_64 libXi.i686 libXi.x86_64 \
   libXtst.i686 libXtst.x86_64 make.x86_64 sysstat.x86_64`
 
-#Oracle needs at least 5G of swap and will check this during the install so increase
-the swap size by adding a swap file:
-    dd if=/dev/zero of=/root/myswap bs=1M count=4096
-    chmod 600 /root/myswap
-    mkswap /root/myswap
-    swapon /root/myswap
-    vi /etc/fstab
-      /root/myswap  swap  swap    defaults     0 0
-    Confirm swap increase with : `swapon -s` or `free -m`
+#Oracle needs at least 5G of swap and will check this during the install so increase the swap size by adding a swap file:  
+    `dd if=/dev/zero of=/root/myswap bs=1M count=4096`  
+    `chmod 600 /root/myswap`    
+    `mkswap /root/myswap`    
+    `swapon /root/myswap`  
+    `vi /etc/fstab`
+      /root/myswap  swap  swap    defaults     0 0  
+    Confirm swap increase with : `swapon -s` or `free -m`  
 
 #Install the "X Window System" package group
   `yum groupinstall -y "X Window System"
