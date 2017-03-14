@@ -91,7 +91,8 @@
     `swapon /root/myswap`  
     `vi /etc/fstab`
       /root/myswap  swap  swap    defaults     0 0  
-    Confirm swap increase with : `swapon -s` or `free -m`  
+
+Confirm swap increase with : `swapon -s` or `free -m`  
 
 # Install the "X Window System" package group
   `yum groupinstall -y "X Window System"
