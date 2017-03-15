@@ -1,4 +1,4 @@
-## Installing Oracle 12C on CentOS7
+## How to Install Oracle 12C on CentOS7
 
 # Resources:
 1. https://wiki.centos.org/HowTos/Oracle12onCentos7
