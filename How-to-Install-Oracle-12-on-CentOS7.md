@@ -175,10 +175,10 @@ Start the listener to allow external connections
 Check listener is ok
  `lsnrctl status`    
 
-# Stopping Oracle
-`lsnrctl stop`
-`dbshut`
-If above failed login as sysdba user:
-`sqlplus / as sysdba`
-At SQL> type shutdown command:
-SQL> shutdown
+# Stopping Oracle  
+`lsnrctl stop`  
+`dbshut`  
+If above failed login as sysdba user:  
+`sqlplus / as sysdba`  
+At SQL> type shutdown command:  
+SQL> shutdown  
