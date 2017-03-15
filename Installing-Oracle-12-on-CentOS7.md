@@ -139,6 +139,13 @@ method 2):
   Confirm ports  
       `firewall-cmd --list-ports` 
 
+# Set up the Shell Environment variables
+Login as oracle user and run:
+ `export ORACLE_BASE=/u01/app/oracle`          
+ `export ORACLE_HOME=/u01/app/oracle/product/12.1.0/db_home1`          
+ `export ORACLE_OWNR=oracle`          
+ `export PATH=$PATH:$ORACLE_HOME/bin`  
+
 # Loggin in to SQLPlus on the system:  
   SSH into VM and run:  
     `sqlplus sys@orcl as sysdba/sys`
@@ -157,3 +164,13 @@ method 2):
   Hostname: 10.0.0.8 ( or whatever the machine IP is)  
   Port: 1521  
   SID: orcl  
+
+# Starting the Database and Listener after System Restart
+//start the database
+Login as 'oracle' user and run:
+ `sqlplus / as sydba`
+ `startup`
+Start the listener to allow external connections
+ `lsnrctl start`  
+Check listener is ok
+ `lsnrctl status`    
